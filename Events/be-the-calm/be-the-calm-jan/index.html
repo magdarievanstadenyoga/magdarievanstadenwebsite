@@ -103,10 +103,13 @@ src="https://www.facebook.com/tr?id=246893812899528&ev=PageView&noscript=1"
   /* NAV */
   .mheader{position:sticky;top:0;z-index:60;background:rgba(243,241,235,.78);backdrop-filter:saturate(1.6) blur(16px);-webkit-backdrop-filter:saturate(1.6) blur(16px);border-bottom:1px solid rgba(53,61,53,.08);}
   .mh-inner{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px;}
-  .mh-logo img{height:28px;}
+  .mh-logo{flex:0 0 auto;}
+  .mh-logo img{height:28px;width:auto;max-width:none;}
   .mh-right{display:flex;align-items:center;gap:22px;}
   .mh-back{font-size:14px;color:var(--grey);} .mh-back:hover{color:var(--ink);}
-  .mh-book{padding:9px 18px;font-size:14px;}
+  .mh-book{padding:9px 18px;font-size:14px;white-space:nowrap;}
+  .hs-book .btn{white-space:nowrap;}
+  @media(max-width:520px){ .hs-book .btn-ghost{padding:14px 16px;font-size:14px;} .mh-book{padding:9px 14px;} }
   @media(max-width:520px){ .mh-back{display:none;} }
 
   /* HERO */
@@ -128,6 +131,20 @@ src="https://www.facebook.com/tr?id=246893812899528&ev=PageView&noscript=1"
   .hs-book .btn-primary .pr{opacity:1;font-weight:700;}
   .hs-book .btn-ghost{flex:1;justify-content:space-between;}
   .hs-trust{font-size:13px;color:var(--moss);margin-top:14px;}
+  .hs-social{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;padding-top:22px;border-top:1px solid rgba(53,61,53,.12);max-width:640px;}
+  .soc{display:inline-flex;align-items:center;gap:9px;padding:11px 18px;border-radius:999px;background:var(--sand);color:var(--charcoal);font-size:14px;font-weight:600;transition:transform .25s ease, background .25s ease;}
+  .soc:hover{transform:translateY(-2px);background:#e2ddcd;}
+  .soc svg{flex:0 0 18px;color:var(--forest);}
+  .soc-wa svg{color:#1faa53;}
+  .mh-ic{width:38px;height:38px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:var(--charcoal);background:var(--sand);transition:background .2s;}
+  .mh-ic:hover{background:#e2ddcd;}
+  .mh-wa{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 14px 0 12px;border-radius:999px;background:var(--sand);color:var(--charcoal);font-size:14px;font-weight:600;white-space:nowrap;transition:background .2s;}
+  .mh-wa:hover{background:#e2ddcd;}
+  .mh-wa svg{color:#1faa53;flex:0 0 18px;}
+  .mh-wa .l-short{display:none;}
+  @media(max-width:400px){ .mh-book{display:none;} }
+  @media(max-width:860px){ .mh-wa .l-full{display:none;} .mh-wa .l-short{display:inline;} }
+  @media(max-width:520px){ .mh-right{gap:8px;} .mh-ic{display:none;} .mh-logo img{height:22px;width:auto;} .mh-wa{height:36px;padding:0 12px 0 10px;font-size:13px;} }
   .hs-trust a{text-decoration:underline;text-underline-offset:3px;}
 
   /* poster + retro sun */
@@ -218,6 +235,9 @@ src="https://www.facebook.com/tr?id=246893812899528&ev=PageView&noscript=1"
   @media(max-width:760px){ .tst-grid{grid-template-columns:1fr;} }
   .tst-card{background:var(--white);border-radius:var(--r-lg);padding:44px 40px 36px;display:flex;flex-direction:column;justify-content:space-between;}
   .tst-card.alt{background:var(--sand);}
+  .tst-card.alt2{background:var(--forest);} .tst-card.alt2 blockquote,.tst-card.alt2 figcaption{color:var(--milk);} .tst-card.alt2 blockquote::before{color:var(--clay-lt);}
+  .tst-grid .tst-card:first-child{grid-row:span 2;}
+  @media(max-width:760px){ .tst-grid .tst-card:first-child{grid-row:auto;} }
   .tst-card blockquote{font-size:clamp(20px,2vw,25px);font-weight:500;letter-spacing:-0.02em;line-height:1.4;color:var(--charcoal);}
   .tst-card blockquote::before{content:'\201C';display:block;font-size:72px;line-height:.7;color:var(--clay);font-weight:700;margin-bottom:10px;}
   .tst-card figcaption{margin-top:26px;font-size:15px;font-weight:700;color:var(--charcoal);}
@@ -387,6 +407,8 @@ src="https://www.facebook.com/tr?id=246893812899528&ev=PageView&noscript=1"
     <a href="../../../index.html" class="mh-logo" aria-label="Magdarie van Staden home"><img src="assets/logo-trim.png" alt="Magdarie van Staden"></a>
     <div class="mh-right">
       <a href="../../../index.html#events" class="mh-back">All events</a>
+      <a href="https://chat.whatsapp.com/CyAwiKiDyjO0SgByvfoH4q?mode=gi_t" class="mh-wa" id="navWa" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.52 0-10 4.48-10 10 0 1.77.46 3.450 1.27 4.9L2 22l5.25-1.38c1.4.76 3 1.19 4.79 1.19 5.52 0 10-4.48 10-10s-4.48-10-10-10zm0 18.2c-1.58 0-3.05-.43-4.3-1.19l-.31-.18-3.12.82.83-3.04-.2-.31A8.150 8.150 0 0 1 3.84 12c0-4.53 3.68-8.2 8.2-8.2s8.2 3.67 8.2 8.2-3.68 8.2-8.2 8.2zm4.5-6.13c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.18-.53.06-.25-.12-1.04-.38-1.98-1.22-.73-.65-1.23-1.46-1.37-1.7-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.24-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43-.14-.01-.31-.01-.47-.01-.16 0-.43.06-.65.31-.23.24-.85.83-.85 2.03s.87 2.35.99 2.51c.12.16 1.71 2.6 4.14 3.65.58.25 1.03.4 1.38.51.58.18 1.110.16 1.53.1.47-.07 1.47-.6 1.67-1.18.21-.58.21-1.08.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg><span class="l-full">Join the WhatsApp group</span><span class="l-short">WhatsApp group</span></a>
+      <a href="https://www.instagram.com/magdarievanstadenyoga/" class="mh-ic" id="navIg" target="_blank" rel="noopener" aria-label="Follow @magdarievanstadenyoga on Instagram" title="@magdarievanstadenyoga on Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></a>
       <a href="#book" class="btn btn-forest mh-book">Book now</a>
     </div>
   </div>
@@ -411,6 +433,10 @@ src="https://www.facebook.com/tr?id=246893812899528&ev=PageView&noscript=1"
           <button type="button" class="btn btn-ghost book-btn" data-tier="surf" data-src="hero">Book surf <span class="pr">R365</span></button>
         </div>
         <div class="hs-trust">Secure checkout via Paystack · card or instant EFT · <a href="#book" id="heroCta">compare options</a></div>
+        <div class="hs-social">
+          <a href="https://chat.whatsapp.com/CyAwiKiDyjO0SgByvfoH4q?mode=gi_t" class="soc soc-wa" id="heroWa" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.52 0-10 4.48-10 10 0 1.77.46 3.450 1.27 4.9L2 22l5.25-1.38c1.4.76 3 1.19 4.79 1.19 5.52 0 10-4.48 10-10s-4.48-10-10-10zm0 18.2c-1.58 0-3.05-.43-4.3-1.19l-.31-.18-3.12.82.83-3.04-.2-.31A8.150 8.150 0 0 1 3.84 12c0-4.53 3.68-8.2 8.2-8.2s8.2 3.67 8.2 8.2-3.68 8.2-8.2 8.2zm4.5-6.13c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.18-.53.06-.25-.12-1.04-.38-1.98-1.22-.73-.65-1.23-1.46-1.37-1.7-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.24-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43-.14-.01-.31-.01-.47-.01-.16 0-.43.06-.65.31-.23.24-.85.83-.85 2.03s.87 2.35.99 2.51c.12.16 1.71 2.6 4.14 3.65.58.25 1.03.4 1.38.51.58.18 1.110.16 1.53.1.47-.07 1.47-.6 1.67-1.18.21-.58.21-1.08.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg><span>Join the Be the Calm WhatsApp group</span></a>
+          <a href="https://www.instagram.com/magdarievanstadenyoga/" class="soc" id="heroIg" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg><span>@magdarievanstadenyoga</span></a>
+        </div>
       </div>
 
       <div class="hs-art">
@@ -514,6 +540,10 @@ src="https://www.facebook.com/tr?id=246893812899528&ev=PageView&noscript=1"
       <figure class="tst-card alt">
         <blockquote>Thank you for hosting such a cool event, we both loved it 👌</blockquote>
         <figcaption>Past guest</figcaption>
+      </figure>
+      <figure class="tst-card alt2">
+        <blockquote>Have absolutely LOVED these beach yoga mornings.. highly recommended :)</blockquote>
+        <figcaption>Simmi</figcaption>
       </figure>
     </div>
   </div>
@@ -975,6 +1005,10 @@ src="https://www.facebook.com/tr?id=246893812899528&ev=PageView&noscript=1"
   function track(name, label){
     if (typeof gtag === 'function') gtag('event', name, { event_category: 'engagement', event_label: label, event_month: EVENT_MONTH });
   }
+  ['navWa','navIg','heroWa','heroIg'].forEach(function(id){
+    var el = document.getElementById(id);
+    if (el) el.addEventListener('click', function(){ track('social_click', id); });
+  });
   ['heroCta','stickyCta','finalCta'].forEach(function(id){
     var el = document.getElementById(id);
     if (el) el.addEventListener('click', function(){ track('cta_click', id); });
