@@ -19,9 +19,6 @@
 <link rel="icon" type="image/svg+xml" href="assets/enso.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/favicon-180.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cabin:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
 <script type="application/ld+json">
 {
@@ -65,267 +62,319 @@ src="https://www.facebook.com/tr?id=246893812899528&ev=PageView&noscript=1"
 
 <style>
   :root{
-    --forest:#465447; --charcoal:#353d35; --moss:#7a8c75; --sand:#eae6d9;
-    --paper:#f4f1e7; --clay:#c06849; --clay-dk:#9e4f34; --ink:#2a2e2a; --white:#fff;
+    --milk:#f3f1eb; --sand:#eae6d9; --forest:#465447; --charcoal:#353d35; --moss:#7a8c75;
+    --clay:#c26a49; --clay-dk:#9e4f34; --clay-lt:#dc9a76; --grey:#474a4c; --ink:#1f2420; --white:#fff;
+    --font:"Helvetica Neue", Helvetica, Arial, sans-serif;
+    --r-lg:28px; --r-md:20px;
   }
   *{margin:0;padding:0;box-sizing:border-box;}
   html{scroll-behavior:smooth;}
-  body{font-family:'Hanken Grotesk',sans-serif;font-weight:300;background:var(--paper);color:var(--ink);font-size:15px;line-height:1.75;-webkit-font-smoothing:antialiased;}
+  body{font-family:var(--font);font-weight:400;background:var(--milk);color:var(--ink);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
+  /* vintage film grain */
+  body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:200;opacity:.06;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");}
   a{color:inherit;text-decoration:none;}
   img{max-width:100%;display:block;}
-  .wrap{max-width:1100px;margin:0 auto;padding:0 32px;}
+  h1,h2,h3{font-family:var(--font);font-weight:700;letter-spacing:-0.035em;line-height:1.02;}
+  em{font-style:normal;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
   @media(max-width:600px){ .wrap{padding:0 20px;} }
-  h1,h2,h3{font-family:'Cabin',sans-serif;font-weight:400;line-height:1.15;}
-  em{font-style:italic;}
-  .eyebrow{font-size:11px;font-weight:500;letter-spacing:0.32em;text-transform:uppercase;color:var(--clay);}
-  .btn{display:inline-block;padding:15px 32px;border-radius:30px;font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;border:1.5px solid transparent;transition:all .25s ease;text-align:center;font-family:'Hanken Grotesk',sans-serif;}
-  .btn-primary{background:var(--clay);color:#fff;} .btn-primary:hover{background:var(--clay-dk);transform:translateY(-2px);}
-  .btn-forest{background:var(--forest);color:var(--sand);} .btn-forest:hover{background:var(--charcoal);transform:translateY(-2px);}
-  .btn-ghost-l{background:rgba(255,255,255,0.06);border-color:rgba(234,230,217,0.5);color:#fff;} .btn-ghost-l:hover{background:rgba(255,255,255,0.16);border-color:#fff;}
-  section{padding:70px 0;}
-  @media(max-width:600px){ section{padding:54px 0;} }
-  .sec-head{text-align:center;max-width:620px;margin:0 auto 40px;}
-  h2.section-title{font-size:30px;font-weight:400;color:var(--charcoal);margin-top:12px;}
-  h2.section-title em{font-style:normal;font-weight:600;color:var(--forest);}
-  .sec-head p{margin-top:14px;color:rgba(42,46,42,0.72);font-size:14.5px;}
+  section{padding:110px 0;}
+  @media(max-width:700px){ section{padding:72px 0;} }
+  .eyebrow{font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--clay);}
+  .sec-head{max-width:760px;margin:0 0 48px;}
+  .sec-head.center{text-align:center;margin-left:auto;margin-right:auto;}
+  h2.section-title{font-size:clamp(36px,5.4vw,64px);color:var(--charcoal);margin-top:14px;}
+  h2.section-title em{color:var(--clay);}
+  .sec-head p{margin-top:18px;color:var(--grey);font-size:18px;max-width:560px;}
+  .sec-head.center p{margin-left:auto;margin-right:auto;}
+  .photo{filter:saturate(.94) contrast(1.03) sepia(.06);}
 
-  /* MINI HEADER */
-  .mheader{background:var(--paper);padding:20px 0;}
-  .mh-inner{display:flex;align-items:center;justify-content:space-between;}
-  .mh-logo img{height:32px;}
-  .mh-back{font-family:'Cabin',sans-serif;font-size:12px;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;color:var(--forest);transition:color .2s;}
-  .mh-back:hover{color:var(--clay);}
+  /* BUTTONS (pills) */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 28px;border-radius:999px;font-family:var(--font);font-size:15px;font-weight:600;letter-spacing:-0.01em;cursor:pointer;border:1.5px solid transparent;transition:transform .25s ease, background .25s ease, border-color .25s ease;text-align:center;}
+  .btn:hover{transform:translateY(-2px);}
+  .btn-primary{background:var(--forest);color:#fff;} .btn-primary:hover{background:var(--charcoal);}
+  .btn-forest{background:var(--forest);color:var(--milk);} .btn-forest:hover{background:var(--charcoal);}
+  .btn-ghost{background:transparent;border-color:rgba(53,61,53,.28);color:var(--charcoal);} .btn-ghost:hover{border-color:var(--charcoal);}
+  .btn-ghost-l{background:transparent;border-color:rgba(243,241,235,.45);color:#fff;} .btn-ghost-l:hover{border-color:#fff;}
+  .book-btn.is-full{opacity:.45;cursor:default;transform:none;}
+  .cart-row.is-full{opacity:.45;}
+
+  /* NAV */
+  .mheader{position:sticky;top:0;z-index:60;background:rgba(243,241,235,.78);backdrop-filter:saturate(1.6) blur(16px);-webkit-backdrop-filter:saturate(1.6) blur(16px);border-bottom:1px solid rgba(53,61,53,.08);}
+  .mh-inner{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px;}
+  .mh-logo img{height:28px;}
+  .mh-right{display:flex;align-items:center;gap:22px;}
+  .mh-back{font-size:14px;color:var(--grey);} .mh-back:hover{color:var(--ink);}
+  .mh-book{padding:9px 18px;font-size:14px;}
+  @media(max-width:520px){ .mh-back{display:none;} }
 
   /* HERO */
-  .hero-split{background:var(--charcoal);padding:0;position:relative;overflow:hidden;}
-  .hero-split::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 85% 10%, rgba(192,104,73,0.22), transparent 50%);pointer-events:none;}
-  .hs-grid{position:relative;display:grid;grid-template-columns:0.9fr 1.1fr;gap:56px;align-items:center;padding:56px 32px 60px;}
-  @media(max-width:860px){ .hs-grid{grid-template-columns:1fr;gap:28px;padding:28px 20px 44px;} }
-  .hs-img{border-radius:20px;overflow:hidden;box-shadow:0 26px 60px rgba(0,0,0,0.35);aspect-ratio:1/1;}
+  .hero-split{padding:72px 0 40px;position:relative;overflow:hidden;}
+  .hs-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center;}
+  @media(max-width:900px){ .hs-grid{grid-template-columns:1fr;gap:56px;} }
+  .hs-kicker{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--charcoal);background:var(--sand);padding:8px 16px 8px 10px;border-radius:999px;}
+  .hs-kicker .dot{width:10px;height:10px;border-radius:50%;background:var(--clay);box-shadow:0 0 0 4px rgba(194,106,73,.18);}
+  .hs-body h1{font-size:clamp(64px,10vw,132px);color:var(--charcoal);margin:22px 0 18px;letter-spacing:-0.05em;line-height:.92;}
+  .hs-body h1 em{color:var(--clay);display:block;}
+  .hs-sub{font-size:clamp(19px,2vw,23px);color:var(--grey);max-width:520px;letter-spacing:-0.01em;}
+  .hs-points{list-style:none;margin:28px 0 30px;display:grid;gap:12px;max-width:540px;}
+  .hs-points li{display:flex;gap:14px;align-items:flex-start;font-size:17px;line-height:1.45;color:var(--ink);}
+  .hs-points .ic{flex:0 0 30px;height:30px;border-radius:50%;background:var(--sand);display:flex;align-items:center;justify-content:center;color:var(--clay);}
+  .hs-points strong{font-weight:700;}
+  .hs-book{display:flex;flex-wrap:wrap;gap:10px;max-width:560px;}
+  .hs-book .btn .pr{opacity:.75;font-weight:500;}
+  .hs-book .btn-primary{flex-basis:100%;justify-content:space-between;padding:18px 26px;font-size:16px;}
+  .hs-book .btn-primary .pr{opacity:1;font-weight:700;}
+  .hs-book .btn-ghost{flex:1;justify-content:space-between;}
+  .hs-trust{font-size:13px;color:var(--moss);margin-top:14px;}
+  .hs-trust a{text-decoration:underline;text-underline-offset:3px;}
+
+  /* poster + retro sun */
+  .hs-art{position:relative;max-width:500px;margin:0 auto;width:100%;}
+  .sun{position:absolute;left:50%;top:50%;width:118%;aspect-ratio:1;transform:translate(-50%,-46%);border-radius:50%;
+    background:repeating-linear-gradient(180deg,var(--clay) 0 14%,var(--milk) 14% 16%,var(--clay-lt) 16% 30%,var(--milk) 30% 32%,var(--sand) 32% 46%,var(--milk) 46% 48%,var(--moss) 48% 62%,var(--milk) 62% 64%);
+    -webkit-mask:linear-gradient(#000 0 58%,transparent 58%);mask:linear-gradient(#000 0 58%,transparent 58%);opacity:.9;}
+  .hs-img{position:relative;border-radius:var(--r-lg);overflow:hidden;aspect-ratio:1/1;box-shadow:0 40px 80px -30px rgba(31,36,32,.45);transform:rotate(-2.5deg);transition:transform .5s ease;}
+  .hs-art:hover .hs-img{transform:rotate(0deg) scale(1.01);}
   .hs-img img{width:100%;height:100%;object-fit:cover;}
-  @media(max-width:860px){ .hs-img{aspect-ratio:12/5;border-radius:16px;} .hs-img picture{display:block;height:100%;} }
-  .cat-pill{display:inline-block;background:rgba(192,104,73,0.22);color:#f0a27f;font-size:10px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;padding:7px 15px;border-radius:20px;margin-bottom:14px;}
-  .hs-body h1{font-size:50px;color:#fff;line-height:1.02;}
-  @media(max-width:600px){ .hs-body h1{font-size:40px;} }
-  .hs-sub{font-size:15px;color:var(--sand);opacity:0.85;margin-top:8px;font-style:italic;}
+  .badge{position:absolute;right:-18px;bottom:-26px;width:132px;height:132px;border-radius:50%;background:var(--charcoal);color:var(--sand);display:flex;align-items:center;justify-content:center;box-shadow:0 18px 36px -12px rgba(31,36,32,.5);}
+  .badge svg.ring{position:absolute;inset:0;width:100%;height:100%;animation:spin 22s linear infinite;}
+  .badge .mid{font-size:30px;line-height:1;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+  @media(prefers-reduced-motion:reduce){ .badge svg.ring,.ticker-track{animation:none!important;} }
+  @media(max-width:520px){ .badge{width:104px;height:104px;right:-6px;bottom:-22px;} }
 
-  .hs-facts{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:10px;margin:24px 0 22px;}
-  @media(max-width:520px){ .hs-facts{grid-template-columns:1fr 1fr;} .hf.where{grid-column:1 / -1;} }
-  .hf{background:rgba(234,230,217,0.07);border:1px solid rgba(234,230,217,0.16);border-radius:14px;padding:13px 15px;display:flex;flex-direction:column;}
-  .hf .k{font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:#f0a27f;font-weight:600;}
-  .hf .v{font-family:'Cabin',sans-serif;font-size:22px;font-weight:600;color:#fff;margin-top:3px;line-height:1.15;}
-  .hf .vs{font-size:12.5px;color:rgba(234,230,217,0.75);margin-top:2px;}
-  .hf.where .v{font-size:18px;}
-  .hf a.vs{text-decoration:underline;text-underline-offset:2px;}
-  .hf a.vs:hover{color:#fff;}
+  /* FACT STRIP */
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);margin-top:72px;border-top:1.5px solid var(--charcoal);}
+  .fact{padding:22px 24px 0 0;}
+  .fact + .fact{padding-left:24px;border-left:1px solid rgba(53,61,53,.18);}
+  .fact .k{font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--moss);}
+  .fact .v{font-size:clamp(28px,3.4vw,44px);font-weight:700;letter-spacing:-0.04em;color:var(--charcoal);line-height:1.05;margin-top:8px;}
+  .fact .vs{display:block;font-size:15px;color:var(--grey);margin-top:6px;}
+  .fact a.vs{text-decoration:underline;text-underline-offset:3px;}
+  @media(max-width:700px){ .facts{grid-template-columns:1fr;} .fact,.fact + .fact{padding:18px 0;border-left:none;border-bottom:1px solid rgba(53,61,53,.14);} }
 
-  .hs-points{list-style:none;margin:0 0 24px;}
-  .hs-points li{display:flex;gap:12px;align-items:flex-start;color:rgba(234,230,217,0.94);font-size:15.5px;line-height:1.55;margin-bottom:10px;}
-  .hs-points svg{flex:0 0 20px;margin-top:2px;color:#f0a27f;}
-  .hs-points strong{font-weight:600;color:#fff;}
+  /* TICKER */
+  .ticker{background:var(--forest);color:var(--sand);overflow:hidden;padding:18px 0;white-space:nowrap;}
+  .ticker-track{display:inline-flex;animation:tick 38s linear infinite;}
+  .ticker .tg{display:inline-flex;align-items:center;gap:28px;padding-right:28px;}
+  .ticker span{font-size:clamp(20px,2.4vw,28px);font-weight:700;letter-spacing:-0.02em;line-height:1;}
+  .ticker i{font-style:normal;color:var(--clay-lt);font-size:clamp(20px,2.4vw,28px);line-height:1;}
+  @keyframes tick{to{transform:translateX(-50%);}}
 
-  .hs-book{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:520px;}
-  .hs-book .btn{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:15px 20px;font-size:11.5px;}
-  .hs-book .btn .pr{font-family:'Cabin',sans-serif;font-size:16px;font-weight:600;letter-spacing:0;}
-  .hs-book .btn-primary{grid-column:1 / -1;padding:17px 22px;font-size:12.5px;box-shadow:0 12px 30px rgba(192,104,73,0.35);}
-  .hs-book .btn-primary .pr{font-size:18px;}
-  @media(max-width:400px){ .hs-book{grid-template-columns:1fr;} }
-  .hs-trust{font-size:12px;color:rgba(234,230,217,0.6);margin-top:12px;}
-  .book-btn.is-full{opacity:0.45;cursor:default;transform:none;}
-  .cart-row.is-full{opacity:0.45;}
+  /* BAND (full-bleed photo with quote) */
+  .band{position:relative;min-height:min(86vh,760px);display:flex;align-items:flex-start;padding:0;overflow:hidden;color:#fff;}
+  .band img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 60%;}
+  .band::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(31,36,32,.55) 0%,rgba(31,36,32,.12) 45%,rgba(31,36,32,0) 70%);z-index:1;}
+  .band .wrap{position:relative;z-index:2;padding-top:96px;padding-bottom:96px;}
+  .band p.big{font-size:clamp(32px,4.8vw,62px);font-weight:700;letter-spacing:-0.04em;line-height:1.04;max-width:900px;}
+  .band p.small{font-size:clamp(18px,1.8vw,22px);margin-top:18px;max-width:560px;opacity:.92;}
 
   /* STORY */
-  .story .prose{max-width:700px;margin:0 auto;}
-  .story .lede{font-family:'Cabin',sans-serif;font-size:22px;font-weight:500;color:var(--charcoal);line-height:1.5;margin-bottom:22px;}
-  .story p{margin-bottom:18px;color:var(--ink);font-size:15.5px;line-height:1.8;}
-  .story .pull{font-family:'Cabin',sans-serif;font-size:21px;font-weight:600;color:var(--clay-dk);margin:6px 0 26px;}
-  .story .closer{text-align:center;font-family:'Cabin',sans-serif;font-size:22px;font-weight:600;color:var(--clay-dk);margin-top:10px;}
-  .duo{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:860px;margin:34px auto 38px;}
-  .duo figure{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 18px 40px rgba(53,61,53,0.14);}
-  .duo img{width:100%;height:100%;object-fit:cover;}
-  .duo figcaption{position:absolute;left:12px;bottom:12px;background:rgba(42,46,42,0.72);color:var(--sand);font-size:11px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;padding:6px 12px;border-radius:14px;}
-  @media(max-width:520px){ .duo{gap:10px;} .duo figcaption{font-size:9.5px;left:8px;bottom:8px;padding:5px 9px;} }
+  .story-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;}
+  @media(max-width:760px){ .story-grid{grid-template-columns:1fr;} }
+  .s-card{background:var(--white);border-radius:var(--r-lg);overflow:hidden;display:flex;flex-direction:column;}
+  .s-card.dark{background:var(--charcoal);color:var(--milk);}
+  .s-card .txt{padding:40px 40px 34px;}
+  .s-card h3{font-size:clamp(36px,4vw,52px);}
+  .s-card h3 em{color:var(--clay);}
+  .s-card p{font-size:18px;margin-top:14px;color:var(--grey);max-width:420px;}
+  .s-card.dark p{color:rgba(243,241,235,.8);}
+  .s-card .pic{margin-top:auto;aspect-ratio:4/3.4;overflow:hidden;}
+  .s-card .pic img{width:100%;height:100%;object-fit:cover;}
+  .magic{text-align:center;max-width:820px;margin:96px auto 0;}
+  .magic h3{font-size:clamp(40px,6vw,76px);color:var(--charcoal);}
+  .magic h3 em{color:var(--clay);}
+  .magic p{font-size:19px;color:var(--grey);margin:26px auto 0;max-width:640px;}
+  .magic .closer{display:inline-block;margin-top:30px;font-size:22px;font-weight:700;color:var(--milk);background:var(--clay);padding:12px 26px;border-radius:999px;transform:rotate(-2deg);}
 
-  /* GALLERY */
-  .gallery{background:var(--charcoal);}
-  .gallery .sec-head h2.section-title{color:#fff;}
-  .gallery .sec-head h2.section-title em{color:#f0a27f;}
-  .gallery .sec-head p{color:rgba(234,230,217,0.7);}
-  .g-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:210px;gap:12px;}
-  .g-grid button{border:none;padding:0;background:none;cursor:zoom-in;border-radius:14px;overflow:hidden;position:relative;}
-  .g-grid img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease;}
-  .g-grid button:hover img{transform:scale(1.04);}
+  /* WAVE DIVIDER */
+  .wave{display:block;width:100%;height:46px;color:var(--charcoal);}
+
+  /* GALLERY (bento) */
+  .gallery{background:var(--charcoal);color:var(--milk);}
+  .gallery h2.section-title{color:var(--milk);}
+  .gallery h2.section-title em{color:var(--clay-lt);}
+  .gallery .sec-head p{color:rgba(243,241,235,.7);}
+  .g-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:240px;gap:14px;}
+  .g-grid button{border:none;padding:0;background:none;cursor:zoom-in;border-radius:var(--r-md);overflow:hidden;position:relative;}
+  .g-grid img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1), filter .5s;filter:saturate(.9) sepia(.08);}
+  .g-grid button:hover img{transform:scale(1.05);filter:none;}
   .g-tall{grid-row:span 2;}
   .g-wide{grid-column:span 2;}
-  @media(max-width:700px){ .g-grid{grid-template-columns:1fr 1fr;grid-auto-rows:150px;gap:8px;} }
-  .lightbox{position:fixed;inset:0;z-index:120;background:rgba(20,22,20,0.94);display:none;align-items:center;justify-content:center;padding:20px;}
+  @media(max-width:760px){ .g-grid{grid-template-columns:1fr 1fr;grid-auto-rows:170px;gap:10px;} }
+  .lightbox{position:fixed;inset:0;z-index:120;background:rgba(20,22,20,.95);display:none;align-items:center;justify-content:center;padding:20px;}
   .lightbox.open{display:flex;}
-  .lightbox img{max-width:100%;max-height:88vh;border-radius:10px;}
-  .lb-btn{position:absolute;background:rgba(255,255,255,0.1);border:none;color:#fff;font-size:28px;width:48px;height:48px;border-radius:50%;cursor:pointer;line-height:1;}
-  .lb-btn:hover{background:rgba(255,255,255,0.22);}
+  .lightbox img{max-width:100%;max-height:88vh;border-radius:14px;}
+  .lb-btn{position:absolute;background:rgba(255,255,255,.12);border:none;color:#fff;font-size:28px;width:48px;height:48px;border-radius:50%;cursor:pointer;line-height:1;}
+  .lb-btn:hover{background:rgba(255,255,255,.24);}
   .lb-close{top:16px;right:16px;}
   .lb-prev{left:14px;top:50%;transform:translateY(-50%);}
   .lb-next{right:14px;top:50%;transform:translateY(-50%);}
 
+  /* TESTIMONIALS */
+  .tst-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:24px;align-items:stretch;}
+  @media(max-width:760px){ .tst-grid{grid-template-columns:1fr;} }
+  .tst-card{background:var(--white);border-radius:var(--r-lg);padding:44px 40px 36px;display:flex;flex-direction:column;justify-content:space-between;}
+  .tst-card.alt{background:var(--sand);}
+  .tst-card blockquote{font-size:clamp(20px,2vw,25px);font-weight:500;letter-spacing:-0.02em;line-height:1.4;color:var(--charcoal);}
+  .tst-card blockquote::before{content:'\201C';display:block;font-size:72px;line-height:.7;color:var(--clay);font-weight:700;margin-bottom:10px;}
+  .tst-card figcaption{margin-top:26px;font-size:15px;font-weight:700;color:var(--charcoal);}
+  .tst-card figcaption span{display:block;font-weight:400;color:var(--moss);margin-top:2px;}
+
   /* PROGRAMME */
   .details{background:var(--sand);}
-  .details-grid{display:grid;grid-template-columns:0.85fr 1.15fr;gap:44px;max-width:860px;margin:0 auto;align-items:start;}
-  @media(max-width:700px){ .details-grid{grid-template-columns:1fr;gap:24px;} }
-  .dw-date{font-family:'Cabin',sans-serif;font-size:22px;font-weight:600;color:var(--charcoal);margin-bottom:6px;}
-  .dw-loc{font-size:15px;color:var(--forest);margin-bottom:14px;}
-  .dw-loc a{text-decoration:underline;text-underline-offset:2px;}
-  .dw-perks{list-style:none;}
-  .dw-perks li{font-size:14px;color:var(--ink);padding-left:22px;position:relative;margin-bottom:7px;}
-  .dw-perks li::before{content:'✓';position:absolute;left:0;color:var(--clay-dk);font-weight:700;}
-  .sched-list{list-style:none;background:var(--white);border-radius:16px;border:1px solid rgba(70,84,71,0.12);overflow:hidden;}
-  .sched-list li{display:flex;gap:16px;padding:14px 20px;border-top:1px solid rgba(70,84,71,0.1);font-size:14.5px;color:var(--ink);}
-  .sched-list li:first-child{border-top:none;}
-  .sched-list .t{font-family:'Cabin',sans-serif;font-weight:600;color:var(--clay-dk);min-width:52px;}
-  .sched-list .n{display:block;font-size:12.5px;color:var(--moss);}
+  .details-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:stretch;}
+  @media(max-width:860px){ .details-grid{grid-template-columns:1fr;gap:32px;} }
+  .d-photo{border-radius:var(--r-lg);overflow:hidden;min-height:420px;position:relative;}
+  .d-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+  .d-photo .tag{position:absolute;left:18px;bottom:18px;background:rgba(243,241,235,.92);color:var(--charcoal);font-size:14px;font-weight:600;padding:10px 16px;border-radius:999px;}
+  .d-photo .tag a{text-decoration:underline;text-underline-offset:3px;}
+  .sched-list{list-style:none;}
+  .sched-list li{display:grid;grid-template-columns:120px 1fr;gap:18px;align-items:baseline;padding:20px 0;border-bottom:1px solid rgba(53,61,53,.16);}
+  .sched-list li:first-child{border-top:1.5px solid var(--charcoal);}
+  .sched-list .t{font-size:clamp(30px,3.4vw,42px);font-weight:700;letter-spacing:-0.04em;color:var(--clay);}
+  .sched-list .what{font-size:20px;font-weight:600;color:var(--charcoal);letter-spacing:-0.01em;}
+  .sched-list .n{display:block;font-size:15px;font-weight:400;color:var(--grey);margin-top:2px;}
+  @media(max-width:520px){ .sched-list li{grid-template-columns:86px 1fr;} }
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px;}
+  .chips span{font-size:14px;font-weight:600;color:var(--charcoal);background:var(--milk);padding:9px 15px;border-radius:999px;}
 
-
-  /* TESTIMONIALS */
-  .tst-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px;max-width:900px;margin:0 auto;align-items:start;}
-  @media(max-width:620px){ .tst-grid{grid-template-columns:1fr;} }
-  .tst-card{background:var(--white);border:1px solid rgba(70,84,71,0.12);border-radius:18px;padding:34px 30px 26px;position:relative;box-shadow:0 14px 34px rgba(53,61,53,0.06);}
-  .tst-card::before{content:'\201C';position:absolute;top:6px;left:22px;font-family:'Cabin',sans-serif;font-size:64px;line-height:1;color:var(--clay);opacity:0.35;}
-  .tst-card blockquote{font-family:'Cabin',sans-serif;font-size:16.5px;line-height:1.65;color:var(--charcoal);position:relative;}
-  .tst-card figcaption{margin-top:18px;font-size:11px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:var(--clay-dk);}
-  .tst-card figcaption span{display:block;margin-top:3px;font-weight:400;letter-spacing:0.08em;color:var(--moss);}
-
-  /* BOOKING OPTIONS */
+  /* BOOKING */
   .opt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch;}
-  @media(max-width:860px){ .opt-grid{grid-template-columns:1fr;max-width:420px;margin:0 auto;} .opt-card.feat{order:-1;} }
-  .opt-card{background:var(--white);border:1px solid rgba(70,84,71,0.12);border-radius:18px;position:relative;display:flex;flex-direction:column;box-shadow:0 14px 34px rgba(53,61,53,0.06);overflow:visible;}
-  .opt-card.feat{border:2px solid var(--clay);}
-  .opt-photo{aspect-ratio:16/10;border-radius:16px 16px 0 0;overflow:hidden;}
-  .opt-card.feat .opt-photo{border-radius:15px 15px 0 0;}
+  @media(max-width:900px){ .opt-grid{grid-template-columns:1fr;max-width:440px;margin:0 auto;} .opt-card.feat{order:-1;} }
+  .opt-card{background:var(--white);border-radius:var(--r-lg);position:relative;display:flex;flex-direction:column;overflow:hidden;transition:transform .35s ease, box-shadow .35s ease;}
+  .opt-card:hover{transform:translateY(-4px);box-shadow:0 30px 60px -30px rgba(31,36,32,.35);}
+  .opt-card.feat{background:var(--charcoal);color:var(--milk);}
+  .opt-photo{aspect-ratio:16/11;overflow:hidden;margin:10px 10px 0;border-radius:20px;}
   .opt-photo img{width:100%;height:100%;object-fit:cover;}
-  .opt-body{padding:24px 24px 26px;display:flex;flex-direction:column;flex-grow:1;}
-  .opt-badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--clay);color:#fff;font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;padding:6px 15px;border-radius:14px;white-space:nowrap;z-index:2;}
-  .opt-card h3{font-size:21px;color:var(--charcoal);}
-  .opt-sub{font-size:12px;color:var(--moss);text-transform:uppercase;letter-spacing:0.08em;margin:5px 0 16px;}
-  .opt-list{list-style:none;margin-bottom:20px;flex-grow:1;}
-  .opt-list li{position:relative;padding-left:22px;margin-bottom:8px;font-size:13.5px;color:var(--ink);line-height:1.55;}
-  .opt-list li::before{content:'✓';position:absolute;left:0;top:0;color:var(--clay-dk);font-weight:700;}
-  .opt-price{margin-bottom:16px;text-align:center;}
-  .opt-price .amt{font-family:'Cabin',sans-serif;font-weight:600;font-size:38px;color:var(--clay-dk);}
-  .opt-price .pp{font-size:12px;color:var(--moss);text-transform:uppercase;letter-spacing:0.08em;margin-left:6px;}
+  .opt-body{padding:26px 28px 28px;display:flex;flex-direction:column;flex-grow:1;}
+  .opt-badge{position:absolute;top:22px;right:22px;background:var(--clay);color:#fff;font-size:12px;font-weight:700;letter-spacing:.04em;padding:7px 14px;border-radius:999px;z-index:2;transform:rotate(3deg);}
+  .opt-card h3{font-size:34px;}
+  .opt-sub{font-size:15px;color:var(--moss);margin:6px 0 18px;font-weight:500;}
+  .opt-card.feat .opt-sub{color:var(--clay-lt);}
+  .opt-list{list-style:none;margin-bottom:22px;flex-grow:1;}
+  .opt-list li{position:relative;padding-left:26px;margin-bottom:9px;font-size:15.5px;line-height:1.45;}
+  .opt-list li::before{content:'';position:absolute;left:0;top:.45em;width:12px;height:12px;border-radius:50%;background:var(--moss);}
+  .opt-card.feat .opt-list li{color:rgba(243,241,235,.88);}
+  .opt-price{margin-bottom:18px;display:flex;align-items:baseline;gap:8px;}
+  .opt-price .amt{font-weight:700;font-size:52px;letter-spacing:-0.05em;line-height:1;}
+  .opt-price .pp{font-size:14px;color:var(--moss);}
+  .opt-card.feat .opt-price .pp{color:rgba(243,241,235,.6);}
   .opt-card .btn{width:100%;}
-  .opt-note{text-align:center;margin-top:28px;font-size:13px;color:rgba(42,46,42,0.6);font-style:italic;max-width:520px;margin-left:auto;margin-right:auto;}
+  .opt-card.feat .btn-primary{background:var(--sand);color:var(--forest);} .opt-card.feat .btn-primary:hover{background:#fff;}
+  .opt-note{text-align:center;margin-top:26px;font-size:14px;color:var(--moss);}
 
-  /* INSTRUCTORS */
-  .instr{background:var(--sand);}
-  .instr-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:32px;max-width:760px;margin:0 auto;}
-  @media(max-width:620px){ .instr-grid{grid-template-columns:1fr;max-width:360px;} }
-  .instr-card{text-align:center;}
-  .instr-photo{aspect-ratio:1/1;border-radius:18px;overflow:hidden;margin-bottom:18px;box-shadow:0 14px 34px rgba(53,61,53,0.1);}
-  .instr-photo img{width:100%;height:100%;object-fit:cover;}
-  .instr-card h3{font-size:19px;color:var(--charcoal);}
-  .instr-role{font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--clay);margin:5px 0 12px;}
-  .instr-card p{font-size:13.5px;color:rgba(42,46,42,0.78);}
+  /* SHARE */
+  .share-card{margin-top:44px;padding:40px;border-radius:var(--r-lg);background:var(--sand);display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;}
+  .share-card-title{font-size:clamp(22px,2.6vw,32px);font-weight:700;letter-spacing:-0.03em;color:var(--charcoal);max-width:520px;line-height:1.15;}
+  .share-card-title em{color:var(--clay);}
+  .share-card-actions{display:flex;gap:10px;flex-wrap:wrap;}
+  .share-whatsapp{display:inline-flex;align-items:center;gap:8px;background:#25D366;color:#fff;padding:14px 22px;border-radius:999px;font-size:15px;font-weight:600;transition:transform .25s ease;}
+  .share-whatsapp:hover{transform:translateY(-2px);}
+  .share-copy{background:transparent;border:1.5px solid rgba(53,61,53,.3);color:var(--charcoal);padding:13px 22px;border-radius:999px;font-size:15px;font-weight:600;cursor:pointer;font-family:var(--font);transition:transform .25s ease;}
+  .share-copy:hover{transform:translateY(-2px);border-color:var(--charcoal);}
+
+  /* GUIDES */
+  .instr-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;}
+  @media(max-width:760px){ .instr-grid{grid-template-columns:1fr;} }
+  .instr-card{background:var(--white);border-radius:var(--r-lg);overflow:hidden;display:grid;grid-template-columns:.9fr 1.1fr;}
+  @media(max-width:520px){ .instr-card{grid-template-columns:1fr;} }
+  .instr-photo{min-height:300px;position:relative;}
+  .instr-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+  .instr-txt{padding:30px 28px;}
+  .instr-role{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--clay);}
+  .instr-card h3{font-size:28px;color:var(--charcoal);margin:10px 0 12px;}
+  .instr-card p{font-size:15px;color:var(--grey);}
 
   /* FINAL CTA */
-  .final-cta{position:relative;text-align:center;background:var(--forest) url('images/sunrise-dunes.jpg') center 60%/cover no-repeat;padding:96px 0;}
-  .final-cta::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg, rgba(53,61,53,0.72), rgba(53,61,53,0.84));}
-  .final-cta .wrap{position:relative;}
-  .final-cta h2{color:#fff;font-size:34px;}
-  .final-cta p{color:rgba(234,230,217,0.9);margin:12px 0 26px;font-size:15px;}
+  .final-cta{position:relative;text-align:center;color:#fff;padding:140px 0;overflow:hidden;background:var(--charcoal);}
+  .final-cta > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 60%;}
+  .final-cta::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(31,36,32,.35),rgba(31,36,32,.7));z-index:1;}
+  .final-cta .wrap{position:relative;z-index:2;}
+  .final-cta h2{font-size:clamp(48px,8vw,104px);letter-spacing:-0.05em;line-height:.95;}
+  .final-cta h2 em{color:var(--clay-lt);}
+  .final-cta p{font-size:19px;margin:22px 0 32px;opacity:.92;}
+  .stripes{display:flex;justify-content:center;gap:6px;margin-bottom:26px;}
+  .stripes i{width:44px;height:8px;border-radius:999px;}
 
   /* FOOTER */
-  .mfooter{background:var(--charcoal);color:rgba(234,230,217,0.65);padding:34px 0 24px;}
-  @media(max-width:600px){ .mfooter{padding-bottom:96px;} }
+  .mfooter{background:var(--ink);color:rgba(243,241,235,.6);padding:40px 0 28px;}
+  @media(max-width:600px){ .mfooter{padding-bottom:100px;} }
   .mf-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:18px;}
-  .mf-row img{height:28px;}
+  .mf-row img{height:26px;}
   .mf-links{display:flex;gap:22px;flex-wrap:wrap;}
-  .mf-links a{font-size:12px;letter-spacing:0.04em;color:rgba(234,230,217,0.75);}
-  .mf-links a:hover{color:var(--clay);}
-  .mf-bottom{text-align:center;margin-top:24px;font-size:12px;color:rgba(234,230,217,0.45);}
+  .mf-links a{font-size:14px;color:rgba(243,241,235,.75);} .mf-links a:hover{color:#fff;}
+  .mf-bottom{margin-top:26px;font-size:13px;color:rgba(243,241,235,.42);}
 
   /* STICKY BOOK BAR */
   .sticky-book{position:fixed;right:20px;bottom:20px;z-index:55;opacity:0;visibility:hidden;transform:translateY(14px);transition:all .35s cubic-bezier(.22,.61,.36,1);}
   .sticky-book.show{opacity:1;visibility:visible;transform:none;}
-  .sticky-book a{box-shadow:0 10px 28px rgba(53,61,53,0.35);}
+  .sticky-book a{box-shadow:0 14px 30px -10px rgba(31,36,32,.5);}
   .sticky-book .sb-meta{display:none;}
   @media(max-width:600px){
-    .sticky-book{left:0;right:0;bottom:0;background:var(--paper);border-top:1px solid rgba(70,84,71,0.15);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 -8px 24px rgba(53,61,53,0.12);}
-    .sticky-book .sb-meta{display:block;font-size:12px;line-height:1.35;color:var(--ink);}
-    .sticky-book .sb-meta strong{font-family:'Cabin',sans-serif;font-size:14px;font-weight:600;color:var(--charcoal);display:block;}
-    .sticky-book a{padding:13px 22px;font-size:11px;box-shadow:none;white-space:nowrap;}
+    .sticky-book{left:10px;right:10px;bottom:10px;background:rgba(243,241,235,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:999px;padding:8px 8px 8px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 14px 34px -12px rgba(31,36,32,.45);}
+    .sticky-book .sb-meta{display:block;font-size:12px;line-height:1.3;color:var(--grey);}
+    .sticky-book .sb-meta strong{font-size:14px;font-weight:700;color:var(--charcoal);display:block;}
+    .sticky-book a{padding:12px 20px;font-size:14px;box-shadow:none;white-space:nowrap;}
   }
 
-  /* PAYSTACK POPUP CHECKOUT */
-  .pay-modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(42,46,42,0.62);}
+  /* CHECKOUT */
+  .pay-modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(31,36,32,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);}
   .pay-modal.open{display:flex;}
-  .pay-box{background:var(--paper);border-radius:20px;width:100%;max-width:440px;max-height:92vh;overflow:auto;padding:30px 28px 26px;position:relative;box-shadow:0 30px 70px rgba(0,0,0,0.35);}
-  .pay-close{position:absolute;top:12px;right:14px;background:none;border:none;font-size:26px;line-height:1;color:var(--charcoal);cursor:pointer;padding:6px 10px;}
-  .pay-box h3{font-size:22px;color:var(--charcoal);margin-bottom:2px;}
-  .pay-sub{font-size:13px;color:var(--moss);margin-bottom:12px;}
-  .pay-tiers{display:flex;gap:6px;margin-bottom:6px;flex-wrap:wrap;}
-  .pay-tiers button{flex:1;min-width:0;border:1.5px solid rgba(70,84,71,0.25);background:#fff;border-radius:10px;padding:9px 6px;font:inherit;font-size:12px;font-weight:600;color:var(--forest);cursor:pointer;line-height:1.3;}
-  .pay-tiers button span{display:block;font-family:'Cabin',sans-serif;font-size:14px;color:var(--clay-dk);}
-  .pay-tiers button.on{border-color:var(--clay);background:rgba(192,104,73,0.08);}
-  .pay-box label{display:block;font-size:12px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--forest);margin:12px 0 5px;}
-  .pay-box input{width:100%;padding:12px 14px;border:1.5px solid rgba(70,84,71,0.25);border-radius:10px;font:inherit;font-size:16px;font-weight:400;background:#fff;color:var(--ink);}
+  .pay-box{background:var(--milk);border-radius:var(--r-lg);width:100%;max-width:460px;max-height:92vh;overflow:auto;padding:34px 30px 28px;position:relative;box-shadow:0 40px 90px -30px rgba(0,0,0,.55);}
+  .pay-close{position:absolute;top:14px;right:14px;background:var(--sand);border:none;width:36px;height:36px;border-radius:50%;font-size:22px;line-height:1;color:var(--charcoal);cursor:pointer;}
+  .pay-box h3{font-size:30px;color:var(--charcoal);margin-bottom:4px;}
+  .pay-sub{font-size:14px;color:var(--moss);margin-bottom:16px;}
+  .pay-box label{display:block;font-size:13px;font-weight:600;color:var(--charcoal);margin:14px 0 6px;}
+  .pay-box input{width:100%;padding:13px 15px;border:1.5px solid rgba(53,61,53,.18);border-radius:14px;font:inherit;font-size:16px;background:#fff;color:var(--ink);}
   .pay-box input:focus{outline:none;border-color:var(--clay);}
   .cart{display:grid;gap:8px;margin:4px 0 6px;}
-  .cart-row{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;border:1.5px solid rgba(70,84,71,0.18);border-radius:12px;padding:10px 12px;transition:border-color .2s,background .2s;}
+  .cart-row{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;border:1.5px solid rgba(53,61,53,.12);border-radius:16px;padding:12px 14px;transition:border-color .2s,background .2s;}
   .cart-row.on{border-color:var(--clay);background:#fffaf6;}
   .cr-info{display:flex;flex-direction:column;min-width:0;}
-  .cr-name{font-family:'Cabin',sans-serif;font-size:16px;font-weight:600;color:var(--charcoal);}
-  .cr-meta{font-size:12px;color:var(--moss);line-height:1.4;}
+  .cr-name{font-size:16px;font-weight:700;color:var(--charcoal);}
+  .cr-meta{font-size:13px;color:var(--moss);line-height:1.4;}
   .cart-row .qty-row{gap:8px;flex:0 0 auto;}
   .cart-row .qty-row button{width:34px;height:34px;font-size:18px;}
-  .cart-row .qty-row button:disabled{opacity:0.35;cursor:default;}
+  .cart-row .qty-row button:disabled{opacity:.35;cursor:default;}
   .cart-row .qn{font-size:18px;min-width:20px;}
   .guest-list{display:grid;gap:8px;}
   .guest-row{display:flex;align-items:center;gap:8px;}
   .guest-row input{flex:1;min-width:0;}
-  .g-tag{flex:0 0 74px;text-align:center;font-size:10.5px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;padding:6px 4px;border-radius:8px;background:rgba(70,84,71,0.1);color:var(--forest);}
-  .g-full{background:rgba(192,104,73,0.14);color:var(--clay-dk);}
-  .cart-hint{font-size:12px;color:var(--moss);margin-bottom:4px;}
-  .pay-box .btn:disabled{opacity:0.5;cursor:default;transform:none;}
+  .g-tag{flex:0 0 70px;text-align:center;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:7px 4px;border-radius:999px;background:var(--sand);color:var(--forest);}
+  .g-full{background:rgba(194,106,73,.16);color:var(--clay-dk);}
+  .cart-hint{font-size:13px;color:var(--moss);margin-bottom:4px;}
+  .pay-box .btn:disabled{opacity:.5;cursor:default;transform:none;}
   .qty-row{display:flex;align-items:center;gap:14px;}
-  .qty-row button{width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(70,84,71,0.3);background:#fff;font-size:20px;color:var(--forest);cursor:pointer;}
-  .qty-row .qn{font-family:'Cabin',sans-serif;font-size:22px;font-weight:600;min-width:28px;text-align:center;}
-  .pay-total{display:flex;justify-content:space-between;align-items:baseline;margin:20px 0 14px;padding-top:14px;border-top:1px solid rgba(70,84,71,0.15);}
-  .pay-total .amt{font-family:'Cabin',sans-serif;font-size:30px;font-weight:600;color:var(--clay-dk);}
-  .pay-err{color:#9e2f2f;font-size:13px;margin:0 0 10px;display:none;}
-  .pay-fine{font-size:12px;color:rgba(42,46,42,0.6);margin-top:12px;text-align:center;line-height:1.5;}
+  .qty-row button{width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(53,61,53,.2);background:#fff;font-size:20px;color:var(--charcoal);cursor:pointer;font-family:var(--font);}
+  .qty-row .qn{font-size:22px;font-weight:700;min-width:28px;text-align:center;}
+  .pay-total{display:flex;justify-content:space-between;align-items:baseline;margin:22px 0 14px;padding-top:16px;border-top:1px solid rgba(53,61,53,.14);font-weight:600;}
+  .pay-total .amt{font-size:34px;font-weight:700;letter-spacing:-0.04em;color:var(--charcoal);}
+  .pay-err{color:#9e2f2f;font-size:14px;margin:0 0 10px;display:none;}
+  .pay-fine{font-size:12.5px;color:var(--moss);margin-top:12px;text-align:center;line-height:1.5;}
   .pay-fine a{text-decoration:underline;}
   .pay-box .btn{width:100%;}
 
   /* SUCCESS SCREEN */
   .pay-done{display:none;text-align:left;}
-  .pd-top{text-align:center;margin-bottom:18px;}
-  .pd-tick{width:54px;height:54px;border-radius:50%;background:var(--forest);color:var(--sand);display:flex;align-items:center;justify-content:center;margin:0 auto 12px;}
-  .pd-top h3{font-size:26px;}
-  .pd-top p{font-size:14px;color:rgba(42,46,42,0.75);margin-top:4px;}
-  .pd-card{background:#fff;border:1px solid rgba(70,84,71,0.14);border-radius:14px;padding:4px 16px;margin-bottom:16px;}
-  .pd-row{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-top:1px solid rgba(70,84,71,0.1);font-size:13.5px;}
+  .pd-top{text-align:center;margin-bottom:20px;}
+  .pd-tick{width:58px;height:58px;border-radius:50%;background:var(--clay);color:#fff;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;}
+  .pd-top h3{font-size:32px;}
+  .pd-top p{font-size:15px;color:var(--grey);margin-top:6px;}
+  .pd-card{background:#fff;border-radius:18px;padding:4px 18px;margin-bottom:16px;}
+  .pd-row{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-top:1px solid rgba(53,61,53,.08);font-size:14px;}
   .pd-row:first-child{border-top:none;}
-  .pd-row .k{color:var(--moss);text-transform:uppercase;letter-spacing:0.08em;font-size:11px;font-weight:600;padding-top:2px;}
-  .pd-row .v{text-align:right;color:var(--ink);font-weight:500;}
+  .pd-row .k{color:var(--moss);font-size:13px;font-weight:600;padding-top:1px;}
+  .pd-row .v{text-align:right;color:var(--ink);font-weight:600;}
   .pd-row .v a{text-decoration:underline;}
-  .pd-note{font-size:13.5px;color:var(--ink);margin-bottom:16px;line-height:1.6;}
+  .pd-note{font-size:14.5px;color:var(--grey);margin-bottom:16px;line-height:1.6;}
   .pd-actions{display:grid;gap:10px;}
-  .pd-actions .btn{display:flex;align-items:center;justify-content:center;gap:8px;}
-  .btn-wa{background:#25D366;color:#fff;} .btn-wa:hover{background:#1ebe57;}
-  .btn-line{background:transparent;border-color:rgba(70,84,71,0.35);color:var(--forest);} .btn-line:hover{border-color:var(--forest);}
-  .pd-fine{font-size:12px;color:rgba(42,46,42,0.6);text-align:center;margin-top:12px;}
+  .btn-wa{background:#25D366;color:#fff;}
+  .btn-line{background:transparent;border-color:rgba(53,61,53,.28);color:var(--charcoal);}
+  .pd-fine{font-size:13px;color:var(--moss);text-align:center;margin-top:12px;}
   .pd-fine a{text-decoration:underline;}
-
-  /* SHARE CARD */
-  .share-card{position:relative;text-align:center;margin-top:36px;padding:38px 28px 32px;border-radius:22px;overflow:hidden;
-    background:radial-gradient(circle at 20% 15%, rgba(192,104,73,0.28), transparent 55%), linear-gradient(155deg, var(--forest) 0%, var(--charcoal) 100%);
-    box-shadow:0 20px 46px rgba(53,61,53,0.24);}
-  .share-card-title{font-family:'Cabin',sans-serif;font-size:16.5px;font-weight:400;color:rgba(234,230,217,0.92);line-height:1.5;max-width:380px;margin:0 auto 22px;}
-  .share-card-title em{font-style:normal;font-weight:600;color:#fff;}
-  .share-card-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
-  .share-whatsapp{display:inline-flex;align-items:center;gap:8px;background:#25D366;color:#fff;padding:13px 24px;border-radius:26px;font-size:12.5px;font-weight:700;letter-spacing:0.04em;box-shadow:0 12px 26px rgba(37,211,102,0.35);transition:all .25s ease;}
-  .share-whatsapp:hover{background:#1ebe57;transform:translateY(-2px);}
-  .share-copy{background:rgba(255,255,255,0.08);border:1.5px solid rgba(234,230,217,0.35);color:var(--sand);padding:11.5px 22px;border-radius:26px;font-size:12.5px;font-weight:600;letter-spacing:0.04em;cursor:pointer;transition:all .25s ease;font-family:'Hanken Grotesk',sans-serif;}
-  .share-copy:hover{background:rgba(255,255,255,0.16);transform:translateY(-2px);}
 </style>
 <!-- Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-W2N1VK3QKD"></script>
@@ -336,62 +385,98 @@ src="https://www.facebook.com/tr?id=246893812899528&ev=PageView&noscript=1"
 <header class="mheader">
   <div class="wrap mh-inner">
     <a href="../../../index.html" class="mh-logo" aria-label="Magdarie van Staden home"><img src="assets/logo-trim.png" alt="Magdarie van Staden"></a>
-    <a href="../../../index.html#events" class="mh-back">← Back to site</a>
+    <div class="mh-right">
+      <a href="../../../index.html#events" class="mh-back">All events</a>
+      <a href="#book" class="btn btn-forest mh-book">Book now</a>
+    </div>
   </div>
 </header>
 
 <!-- HERO -->
 <section class="hero-split">
-  <div class="wrap hs-grid">
-    <div class="hs-img"><picture><source media="(max-width:860px)" srcset="images/banner.jpg"><img src="images/hero.jpg" alt="Be the Calm, Ocean-side Morning Retreat, 30 January 2027" width="1000" height="1000"></picture></div>
-    <div class="hs-body">
-      <h1>Be the Calm</h1>
-      <div class="hs-sub">Ocean-side Morning Retreat · Yoga · Surf · Breakfast</div>
-
-      <div class="hs-facts">
-        <div class="hf"><span class="k">Date</span><span class="v">Sat 30 Jan</span><span class="vs">2027</span></div>
-        <div class="hf"><span class="k">Time</span><span class="v">5:30am</span><span class="vs">Arrive 5:15 to settle in</span></div>
-        <div class="hf where"><span class="k">Where</span><span class="v">Durban Beach Club</span><a class="vs" href="https://www.google.com/maps/search/?api=1&query=Durban+Beach+Club+Browns+Road+Durban" target="_blank" rel="noopener">Browns Road · Map</a></div>
+  <div class="wrap">
+    <div class="hs-grid">
+      <div class="hs-body">
+        <div class="hs-kicker"><span class="dot"></span>Sat 30 January 2027 · Durban</div>
+        <h1>Be the <em>calm.</em></h1>
+        <p class="hs-sub">Ocean-side Morning Retreat. Yoga, surf and breakfast on the Durban beachfront.</p>
+        <ul class="hs-points">
+          <li><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="4"/><path d="M12 3v2M4.9 6.9l1.4 1.4M19.1 6.9l-1.4 1.4M2 17h20M5 21h14"/></svg></span><span>Sunrise-ish yoga and breathwork on the deck with the ocean as backdrop.</span></li>
+          <li><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 12c2-2 4-2 6 0s4 2 6 0 4-2 6 0M2 17c2-2 4-2 6 0s4 2 6 0 4-2 6 0M2 7c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg></span><span>Introduction to surfing and learning to read the ocean.</span></li>
+          <li><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span><strong>No experience needed.</strong> Wetsuit &amp; surf board included.</span></li>
+        </ul>
+        <div class="hs-book">
+          <button type="button" class="btn btn-primary book-btn" data-tier="full" data-src="hero">Book full experience <span class="pr">R680</span></button>
+          <button type="button" class="btn btn-ghost book-btn" data-tier="yoga" data-src="hero">Book yoga <span class="pr">R200</span></button>
+          <button type="button" class="btn btn-ghost book-btn" data-tier="surf" data-src="hero">Book surf <span class="pr">R365</span></button>
+        </div>
+        <div class="hs-trust">Secure checkout via Paystack · card or instant EFT · <a href="#book" id="heroCta">compare options</a></div>
       </div>
 
-      <ul class="hs-points">
-        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="4"/><path d="M12 3v2M4.9 6.9l1.4 1.4M19.1 6.9l-1.4 1.4M2 17h20M5 21h14"/></svg><span>Sunrise-ish yoga and breathwork on the deck with the ocean as backdrop.</span></li>
-        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 12c2-2 4-2 6 0s4 2 6 0 4-2 6 0M2 17c2-2 4-2 6 0s4 2 6 0 4-2 6 0M2 7c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg><span>Introduction to surfing and learning to read the ocean.</span></li>
-        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><strong>No experience needed.</strong> Wetsuit &amp; surf board included.</span></li>
-      </ul>
-
-      <div class="hs-book">
-        <button type="button" class="btn btn-ghost-l book-btn" data-tier="yoga" data-src="hero">Book yoga <span class="pr">R200</span></button>
-        <button type="button" class="btn btn-ghost-l book-btn" data-tier="surf" data-src="hero">Book surf <span class="pr">R365</span></button>
-        <button type="button" class="btn btn-primary book-btn" data-tier="full" data-src="hero">Book full experience <span class="pr">R680</span></button>
+      <div class="hs-art">
+        <div class="sun" aria-hidden="true"></div>
+        <div class="hs-img"><img src="images/hero.jpg" alt="Be the Calm, Ocean-side Morning Retreat, 30 January 2027" width="1000" height="1000"></div>
+        <div class="badge" aria-hidden="true">
+          <svg class="ring" viewBox="0 0 100 100"><defs><path id="circ" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs><text font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="8.4" font-weight="700" fill="#eae6d9"><textPath href="#circ" textLength="232" lengthAdjust="spacing">YOGA · SURF · BREAKFAST · DURBAN ·</textPath></text></svg>
+          <span class="mid">☼</span>
+        </div>
       </div>
-      <div class="hs-trust">Secure checkout via Paystack · card or instant EFT · <a href="#book" id="heroCta" style="text-decoration:underline;">compare options</a></div>
     </div>
+
+    <div class="facts">
+      <div class="fact"><span class="k">Date</span><div class="v">Sat 30 Jan</div><span class="vs">2027</span></div>
+      <div class="fact"><span class="k">Time</span><div class="v">5:30am</div><span class="vs">Arrive 5:15 to settle in</span></div>
+      <div class="fact"><span class="k">Where</span><div class="v">Durban Beach Club</div><a class="vs" href="https://www.google.com/maps/search/?api=1&query=Durban+Beach+Club+Browns+Road+Durban" target="_blank" rel="noopener">Browns Road · Open in Maps</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker" aria-hidden="true"><div class="ticker-track">
+  <div class="tg"><span>Be the calm</span><i>☼</i><span>Sat 30 Jan</span><i>☼</i><span>Yoga</span><i>☼</i><span>Surf</span><i>☼</i><span>Breakfast</span><i>☼</i><span>Durban Beach Club</span><i>☼</i></div>
+  <div class="tg"><span>Be the calm</span><i>☼</i><span>Sat 30 Jan</span><i>☼</i><span>Yoga</span><i>☼</i><span>Surf</span><i>☼</i><span>Breakfast</span><i>☼</i><span>Durban Beach Club</span><i>☼</i></div>
+</div></div>
+
+<!-- BAND -->
+<section class="band">
+  <img class="photo" src="images/surf-group-shore.jpg" alt="A Be the Calm group with their surfboards at the water's edge" loading="lazy">
+  <div class="wrap">
+    <p class="big">Here's the thing about waves: we can't stop them. But we can learn to surf them.</p>
+    <p class="small">And that applies to so much more than just the ocean.</p>
   </div>
 </section>
 
 <!-- STORY -->
 <section class="story">
   <div class="wrap">
-    <div class="prose">
-      <p class="lede">Here's the thing about waves: we can't stop them. But we can learn to surf them. And that applies to so much more than just the ocean.</p>
-      <p>Yoga teaches you to be still. To breathe through discomfort, find calm in your body, anchor yourself in the present.</p>
-      <p>Surfing asks you to go with the flow, read the moment, stay balanced when everything's moving.</p>
+    <div class="story-grid">
+      <article class="s-card">
+        <div class="txt">
+          <div class="eyebrow">Yoga</div>
+          <h3 style="margin-top:12px;">Be <em>still.</em></h3>
+          <p>Yoga teaches you to be still. To breathe through discomfort, find calm in your body, anchor yourself in the present.</p>
+        </div>
+        <div class="pic"><img class="photo" src="images/nov-savasana-portrait.jpg" alt="Resting on the deck after the yoga practice, Mags guiding from the front" loading="lazy"></div>
+      </article>
+      <article class="s-card dark">
+        <div class="txt">
+          <div class="eyebrow">Surf</div>
+          <h3 style="margin-top:12px;">Go with <em>the flow.</em></h3>
+          <p>Surfing asks you to go with the flow, read the moment, stay balanced when everything's moving.</p>
+        </div>
+        <div class="pic"><img class="photo" src="images/surf-paddle-out.jpg" alt="Three surfers paddling out on a calm morning sea" loading="lazy"></div>
+      </article>
     </div>
 
-    <div class="duo">
-      <figure><img src="images/warrior-deck.jpg" alt="Yoga on the deck at sunrise, ocean behind" loading="lazy" width="1050" height="1400"><figcaption>Be still</figcaption></figure>
-      <figure><img src="images/surf-group-beach.jpg" alt="A Be the Calm group with their surfboards on the beach" loading="lazy" width="1120" height="1400"><figcaption>Go with the flow</figcaption></figure>
-    </div>
-
-    <div class="prose">
-      <p class="pull">Put them together and you are creating magic.</p>
+    <div class="magic">
+      <h3>Put them together and you are <em>creating magic.</em></h3>
       <p>This is not about becoming an expert in one morning. It's about doing something that scares you a little and feels good in your body anyway. Something that reminds you what you're actually capable of. And just perhaps you learn something about yourself: that you can do the uncomfortable thing and still have fun doing it.</p>
-      <p class="closer">Let's go!</p>
+      <span class="closer">Let's go!</span>
     </div>
   </div>
 </section>
 
+<svg class="wave" viewBox="0 0 1440 46" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 46V24c120-20 240-20 360 0s240 20 360 0 240-20 360 0 240 20 360 0v22z"/></svg>
 <!-- GALLERY -->
 <section class="gallery" id="gallery">
   <div class="wrap">
@@ -401,14 +486,18 @@ src="https://www.facebook.com/tr?id=246893812899528&ev=PageView&noscript=1"
       <p>Real mornings from past Be the Calm events.</p>
     </div>
     <div class="g-grid" id="gGrid">
-      <button class="g-tall" data-full="images/tree-pose-silhouettes.jpg"><img src="images/tree-pose-silhouettes.jpg" alt="Tree pose in silhouette on the deck at first light" loading="lazy"></button>
-      <button class="g-wide" data-full="images/surf-crew-boards.jpg"><img src="images/surf-crew-boards.jpg" alt="The surf crew lined up with their boards on the beach" loading="lazy"></button>
-      <button class="g-tall" data-full="images/sunrise-dunes.jpg"><img src="images/sunrise-dunes.jpg" alt="The sun coming up over the dunes and the sea" loading="lazy"></button>
-      <button data-full="images/deck-dawn-circle.jpg"><img src="images/deck-dawn-circle.jpg" alt="Settling in on the deck before dawn" loading="lazy"></button>
-      <button data-full="images/pier-waves.jpg"><img src="images/pier-waves.jpg" alt="Waves rolling in by the pier" loading="lazy"></button>
+      <button class="g-tall" data-full="images/nov-seated-circle.jpg"><img src="images/nov-seated-circle.jpg" alt="Seated on the deck facing the ocean before the yoga practice" loading="lazy" style="object-position:30% center"></button>
+      <button class="g-wide" data-full="images/surf-riding.jpg"><img src="images/surf-riding.jpg" alt="Riding a wave in the white water" loading="lazy"></button>
+      <button class="g-tall" data-full="images/nov-mat-sky.jpg"><img src="images/nov-mat-sky.jpg" alt="A mat rolled out on the deck under a big morning sky" loading="lazy"></button>
+      <button data-full="images/tree-pose-silhouettes.jpg"><img src="images/tree-pose-silhouettes.jpg" alt="Tree pose in silhouette on the deck at first light" loading="lazy" style="object-position:center 85%"></button>
+      <button data-full="images/surf-pier.jpg"><img src="images/surf-pier.jpg" alt="A surfer in the shallows by the pier" loading="lazy"></button>
+      <button class="g-wide" data-full="images/sunrise-dunes.jpg"><img src="images/sunrise-dunes.jpg" alt="The sun coming up over the sea and the dunes" loading="lazy" style="object-position:center 42%"></button>
+      <button data-full="images/surf-crew-boards.jpg"><img src="images/surf-crew-boards.jpg" alt="The surf crew lined up with their boards on the beach" loading="lazy"></button>
+      <button data-full="images/warrior-deck.jpg"><img src="images/warrior-deck.jpg" alt="Warrior pose on the deck at sunrise, the ocean behind" loading="lazy"></button>
     </div>
   </div>
 </section>
+<svg class="wave" viewBox="0 0 1440 46" preserveAspectRatio="none" aria-hidden="true" style="transform:scaleY(-1);"><path fill="currentColor" d="M0 46V24c120-20 240-20 360 0s240 20 360 0 240-20 360 0 240 20 360 0v22z"/></svg>
 
 <!-- TESTIMONIALS -->
 <section class="testimonials" id="testimonials">
@@ -422,7 +511,7 @@ src="https://www.facebook.com/tr?id=246893812899528&ev=PageView&noscript=1"
         <blockquote>My first surfing experience was so much fun. Tash was an amazing instructor, so patient, encouraging and made me feel completely safe in the water. She explained everything so clearly, such an awesome vibe and a great teacher. 🏄‍♂️ Not forgetting the amazing yoga class, perfect venue, so calming &amp; beautifully led 🧘</blockquote>
         <figcaption>Shikaar<span>First-time surfer</span></figcaption>
       </figure>
-      <figure class="tst-card">
+      <figure class="tst-card alt">
         <blockquote>Thank you for hosting such a cool event, we both loved it 👌</blockquote>
         <figcaption>Past guest</figcaption>
       </figure>
@@ -438,23 +527,20 @@ src="https://www.facebook.com/tr?id=246893812899528&ev=PageView&noscript=1"
       <h2 class="section-title">Programme for <em>the morning.</em></h2>
     </div>
     <div class="details-grid">
-      <div>
-        <div class="dw-date">Saturday 30 January · 5:30am</div>
-        <div class="dw-loc">Durban Beach Club, Browns Road · <a href="https://www.google.com/maps/search/?api=1&query=Durban+Beach+Club+Browns+Road+Durban" target="_blank" rel="noopener">Map</a></div>
-        <ul class="dw-perks">
-          <li>Warm showers</li>
-          <li>Safe, undercover parking</li>
-          <li>Wetsuit &amp; surf board included</li>
-          <li>No experience needed</li>
-        </ul>
+      <div class="d-photo">
+        <img class="photo" src="images/pier-waves.jpg" alt="Waves rolling in by the pier at first light" loading="lazy">
+        <span class="tag">Durban Beach Club, Browns Road · <a href="https://www.google.com/maps/search/?api=1&query=Durban+Beach+Club+Browns+Road+Durban" target="_blank" rel="noopener">Map</a></span>
       </div>
-      <ul class="sched-list">
-        <li><span class="t">5:30</span><span>Yoga<span class="n">Plan to arrive 5:15 to settle in</span></span></li>
-        <li><span class="t">6:30</span><span>Surf &amp; safety briefing</span></li>
-        <li><span class="t">7:00</span><span>In the water</span></li>
-        <li><span class="t">8:00</span><span>Shower &amp; get warm</span></li>
-        <li><span class="t">8:30</span><span>Breakfast</span></li>
-      </ul>
+      <div>
+        <ul class="sched-list">
+          <li><span class="t">5:30</span><span class="what">Yoga<span class="n">Plan to arrive 5:15 to settle in</span></span></li>
+          <li><span class="t">6:30</span><span class="what">Surf &amp; safety briefing</span></li>
+          <li><span class="t">7:00</span><span class="what">In the water</span></li>
+          <li><span class="t">8:00</span><span class="what">Shower &amp; get warm</span></li>
+          <li><span class="t">8:30</span><span class="what">Breakfast</span></li>
+        </ul>
+        <div class="chips"><span>Warm showers</span><span>Safe, undercover parking</span><span>Wetsuit &amp; surf board included</span><span>No experience needed</span></div>
+      </div>
     </div>
   </div>
 </section>
@@ -462,7 +548,7 @@ src="https://www.facebook.com/tr?id=246893812899528&ev=PageView&noscript=1"
 <!-- BOOKING OPTIONS -->
 <section class="book" id="book">
   <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head center">
       <div class="eyebrow">Choose your morning</div>
       <h2 class="section-title">Three ways to <em>join us.</em></h2>
       <p>Come for the full morning, or just the part that's calling you.</p>
@@ -470,7 +556,7 @@ src="https://www.facebook.com/tr?id=246893812899528&ev=PageView&noscript=1"
     <div class="opt-grid">
 
       <div class="opt-card">
-        <div class="opt-photo"><img src="images/downdog-deck.jpg" alt="Downward dog on the deck facing the ocean" loading="lazy"></div>
+        <div class="opt-photo"><img class="photo" src="images/nov-arms-up.jpg" alt="Mags leading the yoga class on the deck, arms up, the ocean behind" loading="lazy" style="object-position:center 20%"></div>
         <div class="opt-body">
           <h3>Yoga</h3>
           <div class="opt-sub">5:30 to 6:30am</div>
@@ -479,14 +565,14 @@ src="https://www.facebook.com/tr?id=246893812899528&ev=PageView&noscript=1"
             <li>The ocean as your backdrop</li>
             <li>All levels welcome</li>
           </ul>
-          <div class="opt-price"><span class="amt">R200</span><span class="pp">pp</span></div>
+          <div class="opt-price"><span class="amt">R200</span><span class="pp">per person</span></div>
           <button type="button" class="btn btn-forest book-btn" data-tier="yoga" data-src="card">Book yoga</button>
         </div>
       </div>
 
       <div class="opt-card feat">
         <div class="opt-badge">Most popular</div>
-        <div class="opt-photo"><img src="images/deck-candles-sunrise.jpg" alt="The yoga deck above the beach at sunrise" loading="lazy"></div>
+        <div class="opt-photo"><img class="photo" src="images/nov-deck-skyline.jpg" alt="Yoga on the deck above the beach with the Durban skyline behind" loading="lazy"></div>
         <div class="opt-body">
           <h3>Full Experience</h3>
           <div class="opt-sub">Yoga + Surf + Breakfast</div>
@@ -496,13 +582,13 @@ src="https://www.facebook.com/tr?id=246893812899528&ev=PageView&noscript=1"
             <li>Wetsuit &amp; surf board included</li>
             <li>Warm shower, then breakfast</li>
           </ul>
-          <div class="opt-price"><span class="amt">R680</span><span class="pp">pp</span></div>
+          <div class="opt-price"><span class="amt">R680</span><span class="pp">per person</span></div>
           <button type="button" class="btn btn-primary book-btn" data-tier="full" data-src="card">Book full experience</button>
         </div>
       </div>
 
       <div class="opt-card">
-        <div class="opt-photo"><img src="images/wetsuit-fitting.jpg" alt="Getting fitted for wetsuits before the surf lesson" loading="lazy"></div>
+        <div class="opt-photo"><img class="photo" src="images/surf-walk-out.jpg" alt="Walking out of the water with a surfboard after the surf session" loading="lazy"></div>
         <div class="opt-body">
           <h3>Surf</h3>
           <div class="opt-sub">6:30 to 8:00am</div>
@@ -512,7 +598,7 @@ src="https://www.facebook.com/tr?id=246893812899528&ev=PageView&noscript=1"
             <li>Wetsuit &amp; surf board included</li>
             <li>No experience needed</li>
           </ul>
-          <div class="opt-price"><span class="amt">R365</span><span class="pp">pp</span></div>
+          <div class="opt-price"><span class="amt">R365</span><span class="pp">per person</span></div>
           <button type="button" class="btn btn-forest book-btn" data-tier="surf" data-src="card">Book surf</button>
         </div>
       </div>
@@ -535,7 +621,7 @@ src="https://www.facebook.com/tr?id=246893812899528&ev=PageView&noscript=1"
 </section>
 
 <!-- INSTRUCTORS -->
-<section class="instr">
+<section class="instr" style="padding-top:0;">
   <div class="wrap">
     <div class="sec-head">
       <div class="eyebrow">Your guides</div>
@@ -544,15 +630,19 @@ src="https://www.facebook.com/tr?id=246893812899528&ev=PageView&noscript=1"
     <div class="instr-grid">
       <div class="instr-card">
         <div class="instr-photo"><img src="images/magdarie.jpg" alt="Magdarie van Staden" loading="lazy"></div>
-        <h3>Magdarie van Staden</h3>
-        <div class="instr-role">Yoga</div>
-        <p>Magdarie has been teaching yoga for over 10 years and holds her 500hr Yoga Alliance certification. Her classes are warm and easy to drop into, whatever your experience. It's less about getting the posture right, more about feeling good in your body.</p>
+        <div class="instr-txt">
+          <span class="instr-role">Yoga</span>
+          <h3>Magdarie van Staden</h3>
+          <p>Magdarie has been teaching yoga for over 10 years and holds her 500hr Yoga Alliance certification. Her classes are warm and easy to drop into, whatever your experience. It's less about getting the posture right, more about feeling good in your body.</p>
+        </div>
       </div>
       <div class="instr-card">
-        <div class="instr-photo"><img src="images/tash.jpg" alt="Tash Whittaker" loading="lazy"></div>
-        <h3>Tash Whittaker</h3>
-        <div class="instr-role">Surf</div>
-        <p>Tash's life runs on the rhythm of the waves. She's an accredited surf coach and qualified lifeguard, but for her, catching a wave is really just the byproduct of something bigger. Rather than drilling technique, she helps surfers build an actual relationship with the ocean, one that lasts well past the lesson. Patient, encouraging, and genuinely stoked to share it with you.</p>
+        <div class="instr-photo"><img src="images/tash.jpg?v=2" alt="Tash Whittaker surfing a wave" loading="lazy"></div>
+        <div class="instr-txt">
+          <span class="instr-role">Surf</span>
+          <h3>Tash Whittaker</h3>
+          <p>Tash's life runs on the rhythm of the waves. She's an accredited surf coach and qualified lifeguard, but for her, catching a wave is really just the byproduct of something bigger. Rather than drilling technique, she helps surfers build an actual relationship with the ocean, one that lasts well past the lesson. Patient, encouraging, and genuinely stoked to share it with you.</p>
+        </div>
       </div>
     </div>
   </div>
@@ -560,25 +650,28 @@ src="https://www.facebook.com/tr?id=246893812899528&ev=PageView&noscript=1"
 
 <!-- FINAL CTA -->
 <section class="final-cta">
+  <img class="photo" src="images/deck-dawn-circle.jpg" alt="" loading="lazy">
   <div class="wrap">
-    <h2>Ready to be the calm?</h2>
-    <p>Saturday 30 January · 5:30am · Durban Beach Club.</p>
+    <div class="stripes" aria-hidden="true"><i style="background:var(--clay)"></i><i style="background:var(--clay-lt)"></i><i style="background:var(--sand)"></i><i style="background:var(--moss)"></i></div>
+    <h2>Ready to <em>be the calm?</em></h2>
+    <p>Saturday 30 January · 5:30am · Durban Beach Club</p>
     <a href="#book" class="btn btn-primary" id="finalCta">See booking options</a>
   </div>
 </section>
 
 <footer class="mfooter">
-  <div class="wrap mf-row">
-    <a href="../../../index.html"><img src="assets/logo-light.png" alt="Magdarie van Staden"></a>
-    <div class="mf-links">
-      <a href="../../../index.html#events">All events</a>
-      <a href="../../../liability-waiver.html">Liability waiver</a>
-      <a href="mailto:magdarievanstadenyoga@gmail.com">Contact</a>
+  <div class="wrap">
+    <div class="mf-row">
+      <a href="../../../index.html"><img src="assets/logo-light.png" alt="Magdarie van Staden"></a>
+      <div class="mf-links">
+        <a href="../../../index.html#events">All events</a>
+        <a href="../../../liability-waiver.html">Liability waiver</a>
+        <a href="mailto:magdarievanstadenyoga@gmail.com">Contact</a>
+      </div>
     </div>
+    <div class="mf-bottom">© 2027 Magdarie van Staden · Durban, KwaZulu-Natal</div>
   </div>
-  <div class="mf-bottom">© 2027 Magdarie van Staden · Durban, KwaZulu-Natal</div>
 </footer>
-
 <!-- LIGHTBOX -->
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
   <button class="lb-btn lb-close" id="lbClose" aria-label="Close">&times;</button>
